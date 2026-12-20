@@ -1,21 +1,22 @@
-![The 插件集 tab in the Plugins page: search box, All / On / Off / Third-party filters with counts, select-all and the batch on/off buttons](screenshots/plugin-sets.png)
+![The 批量开关 tab in the Plugins page: search box, All / On / Off / Third-party filters with counts, select-all and the batch on/off buttons](screenshots/plugin-switch.png)
 
-The **插件集 / Plugin Sets** tab lives in **Plugins**. It never edits the profile files directly: every switch goes through the official `pluginManager.setBundleEnabled`, one plugin at a time.
+**批量开关 / Batch Switch** adds a tab to **Plugins**: filter by state and origin, tick the plugins you want, and turn them on or off in one batch. Save a mix as a preset and restore it later; every batch can be undone in one click.
 
 ### What you can do
 
-- **Presets** — Save the current on/off state of every manageable plugin, then apply it later with one click. Presets live in the profile folder (`dsh-plugin-sets.json`) and survive restarts.
-- **Batch on / off** — Tick the plugins, then press **Turn on selected** or **Turn off selected**. Plugins that already are in the target state are skipped, and each operation is applied serially so the plugin manager never sees two writes at once.
-- **Undo** — After a batch, a bar offers **Undo last batch** with the exact number of plugins the last batch changed. Protected plugins are never touched by an undo either.
-- **Isolate** — Turn off every enabled third-party plugin in one confirmed pass. This is the escape hatch when a plugin breaks the UI.
-- **Quick filters** — All / On / Off / Third-party, plus a search box. Selection survives search changes, and a batch covers selected plugins hidden by the current filter.
+- **Batch on / off** — Tick plugins, then press **Turn on** or **Turn off**. Operations run one at a time, and a failure never stops the rest; the result lists what applied, failed, or was skipped.
+- **Presets** — Save the on/off state of every manageable plugin to a preset (stored in `dsh-plugin-switch.json` in the profile folder) and apply it later. One plugin can belong to several presets.
+- **Undo** — Every batch, presets included, records an undo point that survives a page reload. If an undo still has failures, the point is kept so you can retry.
+- **Filters** — All / On / Off / Third-party with counts, plus search. Selection survives search changes, and a batch covers selected plugins hidden by the current filter.
+- **Protected list** — Mark a plugin as protected and no batch, preset or undo will turn it off; you can still turn it on by hand.
+- **Isolate** — Turn off every enabled third-party plugin in one confirmed pass, for when a plugin breaks the UI.
 
 ### Safety
 
-- The plugin itself (`dsh-plugin-sets`) and plugins locked by the system are never turned off.
-- You can mark any plugin as **Protected** in the list; a guarded plugin is skipped by batch-off, presets and undo, but can still be turned on.
-- The last batch's previous states are stored next to the presets, so the undo point survives a page reload. Starting a new batch replaces it.
-- A plugin that fails, is cancelled, needs a restart or is missing from disk is reported in the result list; it never stops the remaining plugins.
+- Every switch goes through the official `pluginManager.setBundleEnabled`, serially; the profile files are never edited directly.
+- The plugin itself (`dsh-plugin-switch`) and plugins locked by the system are never turned off.
+- A plugin that fails, is cancelled, needs a restart or is missing from disk is reported item by item and never interrupts the others.
+- Starting a new batch replaces the undo point; presets and the undo point live together in the profile folder.
 
 ### Requirements
 

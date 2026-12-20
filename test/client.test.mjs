@@ -13,7 +13,7 @@ function loadClient() {
   const windowStub = { __ModuleLoader__: { load: (entry) => { definition = entry } } }
   // eslint-disable-next-line no-new-func
   new Function('window', source)(windowStub)
-  assert.equal(definition?.id, 'dsh-plugin-sets')
+  assert.equal(definition?.id, 'dsh-plugin-switch')
   const react = {
     createElement: () => null,
     Fragment: {},
@@ -71,7 +71,7 @@ test('both dictionaries declare the same keys and cover the code', () => {
 })
 
 test('the page only offers bundles the plugin manager may toggle', () => {
-  assert.equal(T.isManageableBundle(bundle('dsh-plugin-sets')), false, 'never list ourselves')
+  assert.equal(T.isManageableBundle(bundle('dsh-plugin-switch')), false, 'never list ourselves')
   assert.equal(T.isManageableBundle(bundle('a', { readOnlyReason: 'core' })), false)
   assert.equal(T.isManageableBundle(bundle('a', { availability: 'missing', installed: false })), false)
   assert.equal(T.isManageableBundle(bundle('a', { installed: false, official: false })), false)
@@ -87,7 +87,7 @@ test('isolation targets third-party plugins only, and honours the guard list', (
   assert.equal(T.isIsolationTarget(view('a', { enabled: true })), true)
   assert.equal(T.isIsolationTarget(view('a', { enabled: false })), false)
   assert.equal(T.isIsolationTarget(view('a', { enabled: true, official: true })), false)
-  assert.equal(T.isIsolationTarget(view('dsh-plugin-sets', { enabled: true })), false)
+  assert.equal(T.isIsolationTarget(view('dsh-plugin-switch', { enabled: true })), false)
   assert.equal(T.isIsolationTarget(view('a', { enabled: true }), new Set(['a'])), false)
 })
 
@@ -256,7 +256,7 @@ test('undo restores the previous states and clears the undo point', async () => 
 })
 
 test('source keeps self protection, official batch API and the new safety rails', () => {
-  assert.match(source, /const SELF = 'dsh-plugin-sets'/)
+  assert.match(source, /const SELF = 'dsh-plugin-switch'/)
   assert.match(source, /setBundleEnabled\(entry\.name, entry\.desired\)/)
   assert.match(source, /plugins\.tab/)
   assert.match(source, /isIsolationTarget/)

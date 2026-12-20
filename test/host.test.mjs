@@ -69,14 +69,14 @@ test('PUT persists presets, protected names and the undo point', async () => {
   assert.deepEqual(put.payload.protected, ['dsh-guard'], 'duplicates are collapsed')
   assert.equal(put.payload.lastChange.states['dsh-a'], true)
 
-  const raw = JSON.parse(await readFile(join(dir, 'dsh-plugin-sets.json'), 'utf8'))
+  const raw = JSON.parse(await readFile(join(dir, 'dsh-plugin-switch.json'), 'utf8'))
   assert.equal(raw.version, 2)
   assert.deepEqual(raw.protected, ['dsh-guard'])
   assert.equal(raw.lastChange.label, '批量关闭')
 
   const get = await call(route, 'GET')
   assert.deepEqual(get.payload, put.payload)
-  assert.ok((await stat(join(dir, 'dsh-plugin-sets.json'))).isFile())
+  assert.ok((await stat(join(dir, 'dsh-plugin-switch.json'))).isFile())
 })
 
 test('PUT merges slices and only an explicit null clears lastChange', async () => {
@@ -101,7 +101,7 @@ test('PUT merges slices and only an explicit null clears lastChange', async () =
 test('a v1 presets-only file still loads', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'plugin-sets-'))
   const route = createHost(dir)
-  await writeFile(join(dir, 'dsh-plugin-sets.json'), JSON.stringify({ version: 1, presets: [preset] }), 'utf8')
+  await writeFile(join(dir, 'dsh-plugin-switch.json'), JSON.stringify({ version: 1, presets: [preset] }), 'utf8')
   const { status, payload } = await call(route, 'GET')
   assert.equal(status, 200)
   assert.equal(payload.presets.length, 1)
@@ -113,7 +113,7 @@ test('PUT rejects invalid payloads without touching the stored file', async () =
   const dir = await mkdtemp(join(tmpdir(), 'plugin-sets-'))
   const route = createHost(dir)
   await call(route, 'PUT', { presets: [{ id: 'ok', name: 'Good', states: { a: true } }] })
-  const before = await readFile(join(dir, 'dsh-plugin-sets.json'), 'utf8')
+  const before = await readFile(join(dir, 'dsh-plugin-switch.json'), 'utf8')
 
   const bad = [
     {},
@@ -136,7 +136,7 @@ test('PUT rejects invalid payloads without touching the stored file', async () =
     assert.equal(response.status, 400, JSON.stringify(body))
     assert.ok(typeof response.payload.error === 'string' && response.payload.error.length > 0)
   }
-  assert.equal(await readFile(join(dir, 'dsh-plugin-sets.json'), 'utf8'), before)
+  assert.equal(await readFile(join(dir, 'dsh-plugin-switch.json'), 'utf8'), before)
 })
 
 test('unknown methods are refused', async () => {

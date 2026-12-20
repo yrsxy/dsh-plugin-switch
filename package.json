@@ -1,19 +1,19 @@
 {
-  "name": "dsh-plugin-sets",
+  "name": "dsh-plugin-switch",
   "version": "0.1.0",
-  "description": "插件集 / Plugin Sets: save plugin on/off states as presets, batch enable or disable plugins one by one, undo the last batch, and isolate a broken third-party plugin.",
+  "description": "批量开关 / Batch Switch: turn many DSH plugins on or off in one batch, save the mix as presets, undo any batch, keep a protected list and isolate a broken third-party plugin.",
   "license": "MIT",
   "author": "yrsxy",
   "type": "module",
   "main": "./lib/index.js",
   "icon": "./icon.svg",
-  "homepage": "https://github.com/yrsxy/dsh-plugin-sets",
+  "homepage": "https://github.com/yrsxy/dsh-plugin-switch",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yrsxy/dsh-plugin-sets.git"
+    "url": "git+https://github.com/yrsxy/dsh-plugin-switch.git"
   },
   "bugs": {
-    "url": "https://github.com/yrsxy/dsh-plugin-sets/issues"
+    "url": "https://github.com/yrsxy/dsh-plugin-switch/issues"
   },
   "exports": {
     ".": {

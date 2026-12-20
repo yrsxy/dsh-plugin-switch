@@ -263,3 +263,20 @@ test('source keeps self protection, official batch API and the new safety rails'
   assert.match(source, /reasonProtected/)
   assert.match(source, /lastChange/)
 })
+
+test('a failed undo keeps the undo point so it can be retried', async () => {
+  const env = harness({
+    bundles: [bundle('a', { enabled: false })],
+    setBundleEnabled: () => ({ ok: false, error: { message: 'nope' } }),
+  })
+  try {
+    const lastChange = { label: '批量关闭', at: 1, states: { a: true } }
+    env.controller.patch({ bundles: [view('a', { enabled: false })], bundlesLoaded: true, lastChange })
+    await env.controller.undoLastChange()
+    assert.deepEqual(env.calls, [['a', true]])
+    assert.deepEqual(env.controller.state().lastChange, lastChange)
+    assert.equal(env.controller.state().notice.key, 'undoIncomplete')
+  } finally {
+    env.restore()
+  }
+})

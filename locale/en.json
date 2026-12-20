@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plugin Sets",
+    "description": "Save plugin on/off states as presets, batch enable or disable the selected plugins one by one, undo the last batch, and turn every third-party plugin off in one guarded pass when one of them breaks the UI.",
+    "detail": "docs/DETAIL.md"
+  }
+}

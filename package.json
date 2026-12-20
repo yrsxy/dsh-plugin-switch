@@ -1,0 +1,68 @@
+{
+  "name": "dsh-plugin-sets",
+  "version": "0.1.0",
+  "description": "插件集 / Plugin Sets: save plugin on/off states as presets, batch enable or disable plugins one by one, undo the last batch, and isolate a broken third-party plugin.",
+  "license": "MIT",
+  "author": "yrsxy",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "homepage": "https://github.com/yrsxy/dsh-plugin-sets",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yrsxy/dsh-plugin-sets.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yrsxy/dsh-plugin-sets/issues"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "plugin-sets",
+    "presets",
+    "batch",
+    "plugins"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# dsh-plugin-sets — DSH bundle patch
+# 由 package.json 的 dsh.bundle.patch 声明；经 plugin_manager 安装后由 DSH 自动挂载。
+- insert:
+    - id: dsh-plugin-sets
+      name: dsh-plugin-sets
+      config: {}

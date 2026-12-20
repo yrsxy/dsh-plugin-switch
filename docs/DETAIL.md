@@ -1,3 +1,5 @@
+![The 插件集 tab in the Plugins page: search box, All / On / Off / Third-party filters with counts, select-all and the batch on/off buttons](screenshots/plugin-sets.png)
+
 The **插件集 / Plugin Sets** tab lives in **Plugins**. It never edits the profile files directly: every switch goes through the official `pluginManager.setBundleEnabled`, one plugin at a time.
 
 ### What you can do

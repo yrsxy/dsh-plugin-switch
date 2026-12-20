@@ -4,6 +4,8 @@
 
 所有开关都调用官方 `pluginManager.setBundleEnabled`，不直接改 profile 文件。
 
+![插件页里的「插件集」标签：搜索、快速筛选计数、全选与批量开关](docs/screenshots/plugin-sets.png)
+
 ## 功能
 
 - **预设**：保存当前可管理插件的开关状态（`dsh-plugin-sets.json`，存在 profile 目录），之后一键切换回来。

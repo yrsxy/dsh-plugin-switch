@@ -1,3 +1,5 @@
+![插件页里的「插件集」标签：搜索框、全部/已开启/已关闭/第三方筛选与计数、全选和批量开关按钮](screenshots/plugin-sets.png)
+
 「**插件集**」标签页位于「**插件**」页。它不直接改 profile 文件：所有开关都走官方 `pluginManager.setBundleEnabled`，并且严格逐个串行执行。
 
 ### 能做什么
